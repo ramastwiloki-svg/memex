@@ -53,5 +53,5 @@ Update the published privacy policy and store disclosures to describe optional S
 
    The function verifies the Supabase JWT itself. It must have the built-in `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` environment values; do not add a service-role key to the app.
 2. Run `supabase/schema.sql` so authenticated users have vault and recording delete policies. The Edge Function also performs deletion with the service role.
-3. Build and publish `/delete-account.html` at the same HTTPS domain as `/privacy.html`.
+3. Build and publish `delete-account.html` alongside `privacy.html` at the same HTTPS domain. When hosted as a GitHub project Pages site, both pages are under the repository path.
 4. Test deletion while signed in: the function must remove Storage objects, `memex_vaults`, and the authentication user. The app must then clear its local vault and recordings and sign out.
