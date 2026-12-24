@@ -1,6 +1,6 @@
 # Optional encrypted cloud sync
 
-Memex sync is opt-in and manual. Each device encrypts its own local vault. The first device's passcode also becomes the cloud sync passcode; it is never sent to Supabase. On another device, the user may choose a different local unlock passcode, then enter the original cloud sync passcode when syncing.
+The first store release is local-only. The optional sync implementation described below is not enabled in the production build. Each device encrypts its own local vault. If cloud sync is enabled for a future release, the first device's passcode becomes the cloud sync passcode; it is never sent to Supabase. On another device, the user may choose a different local unlock passcode, then enter the original cloud sync passcode when syncing.
 
 The database stores only an AES-GCM encrypted reminder payload. Voice recordings are encrypted before upload to a private Supabase Storage bucket. Supabase handles email sign-in and stores ciphertext, but does not receive the passcode or decryption key. Losing the cloud sync passcode makes the cloud copy unrecoverable.
 
@@ -16,9 +16,10 @@ The database stores only an AES-GCM encrypted reminder payload. Voice recordings
    ```
 
    Use your deployed HTTPS app URL for production and your local preview URL for development.
-5. Copy `.env.example` to `.env` and set the project URL and **anon/public** key:
+5. To enable sync for development or a future release, copy `.env.example` to `.env`, set `VITE_ENABLE_CLOUD_SYNC=true`, and set the project URL and **anon/public** key:
 
    ```text
+   VITE_ENABLE_CLOUD_SYNC=true
    VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
    VITE_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY
    ```
@@ -41,7 +42,7 @@ Reminder records merge by ID and most-recent update time. Voice notes are transf
 
 ## Before store submission
 
-Update the published privacy policy and store disclosures to describe optional Supabase email sign-in and encrypted cloud storage. Supabase still receives account email, account ID, sync timestamps, and encrypted file contents/sizes. Verify the redirect URL, RLS policies, and sync behavior on both Android and iOS before release.
+Before a future cloud-sync release, update the privacy policy and store declarations to describe Supabase email sign-in and encrypted cloud storage. Supabase receives account email, account ID, sync timestamps, and encrypted file contents/sizes. Verify the redirect URL, RLS policies, deletion Edge Function, and sync behavior on both Android and iOS before release. Never enable the flag in the current local-only store build.
 
 ## Account deletion
 

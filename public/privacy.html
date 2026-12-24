@@ -14,22 +14,20 @@
   <body>
     <h1>Memex Privacy Policy</h1>
     <p>Effective date: December 24, 2026</p>
-    <p><strong>Before publishing, replace the contact placeholder below with an email address you control.</strong></p>
     <h2>Information stored on your device</h2>
-    <p>Memex stores reminders and voice recordings on your device. Reminder data is encrypted in local storage and voice recordings are encrypted in the app's local database. If you choose to sign in and manually sync, encrypted vault data and encrypted voice recordings are uploaded to the Supabase project configured by the app operator. Local notifications are scheduled on your device and use generic text so reminder details are not shown in notification banners. Memex does not use advertising networks.</p>
+    <p>This release is local-only. Memex stores reminders, notes, dates, and voice recordings on your device. Reminder data is encrypted in local storage, and voice recordings are encrypted in the app's local database using a key derived from your passcode. This release does not create Memex accounts, collect email addresses for sign-in, or upload reminders or recordings to Memex servers. Local notifications are scheduled on your device using generic text. Memex does not use advertising or analytics.</p>
     <h2>Permissions</h2>
     <p>Memex requests microphone access only when you start recording a voice message. It requests notification permission to alert you about reminders. You can deny either permission; voice recording or notifications will then be unavailable.</p>
     <h2>Security and retention</h2>
     <p>Your passcode derives an AES-256-GCM encryption key using PBKDF2-SHA-256 and a random salt. The passcode and key are not stored by the app. Use at least 8 digits. If you forget the passcode, encrypted reminders and recordings cannot be recovered. Memex has no reset or recovery service. The app decrypts data while it is unlocked, so someone with access to an unlocked device may see it.</p>
-    <p>For cloud sync, the sync passcode is used on your device to encrypt or decrypt data before it is sent to Supabase. Supabase receives account information, timestamps, and encrypted data, but the app does not send the passcode or decryption key. The sync passcode must be entered on each device that joins the vault.</p>
-    <p>Memex does not provide a sync service. Device-level backup behavior is controlled by your operating system and account settings; app data included in a device backup remains encrypted. Deleting the app or clearing its data may permanently remove your reminders and recordings.</p>
+    <p>Memex does not provide cloud sync in this release. Device backups are controlled by your operating system and account settings. The app's stored reminder and recording data remains encrypted in any backup that includes it. Clearing app data or uninstalling the app may permanently remove your reminders and recordings.</p>
     <p>When an existing installation is upgraded, you enter your current passcode and then choose a new 8+ digit passcode. The app encrypts saved data and removes the old unencrypted copies from its local storage.</p>
     <h2>Children and changes</h2>
     <p>Memex is not designed to collect information from children. This policy may be updated when the app's features or data practices change.</p>
-    <h2>Account and data deletion</h2>
-    <p>Signed-in users can permanently delete their account from <strong>Sync Account → Delete Account</strong> inside Memex. Deletion removes the Supabase authentication account, encrypted cloud vault, and encrypted voice recordings, and clears the local encrypted vault and recordings after cloud deletion succeeds.</p>
-    <p>Users may also <a href="delete-account.html">request account and data deletion on the web</a>. Send the request from the email address used for the account. Support may ask for account verification before processing. Limited records may be retained only when required for security, fraud prevention, legal obligations, or other legitimate purposes, then deleted when no longer required.</p>
+    <h2>Data deletion</h2>
+    <p>This release does not create Memex accounts, so there is no Memex account to delete. Local data can be removed by clearing Memex's app data or uninstalling the app. Any copies in device backups are managed separately through your operating system and account settings.</p>
+    <p>If you created a Memex account using an earlier test version, you may <a href="delete-account.html">request deletion of that account and its associated cloud data</a>. We may retain limited records when required for security, fraud prevention, or legal obligations, and delete retained data when it is no longer needed.</p>
     <h2>Contact</h2>
-    <p>Privacy questions: <strong>lokiselokela77@gmail.com</strong></p>
+    <p>Privacy questions or requests concerning an account created in an earlier test version: <strong><a href="mailto:lokiselokela77@gmail.com">lokiselokela77@gmail.com</a></strong></p>
   </body>
 </html>

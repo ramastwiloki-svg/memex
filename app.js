@@ -11,9 +11,10 @@ const LEGACY_PASSCODE_KEY = "memex-passcode";
 const LEGACY_REMINDERS_KEY = "memex-reminders";
 const KDF_ITERATIONS = 600_000;
 const RECORDINGS_BUCKET = "memex-recordings";
+const cloudSyncEnabled = import.meta.env.VITE_ENABLE_CLOUD_SYNC === "true";
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = supabaseUrl && supabaseAnonKey
+const supabase = cloudSyncEnabled && supabaseUrl && supabaseAnonKey
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: { flowType: "pkce", autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
     })
@@ -625,7 +626,7 @@ function renderDashboard() {
       </section>
       <section class="memory-bank">
         <h2 class="memory-title">// MEMORY_BANK</h2>
-        <div class="sync-row"><span id="syncStatus">NOT CONNECTED</span><button class="sync-btn" id="syncButton">SIGN IN TO SYNC</button></div>
+        ${cloudSyncEnabled ? `<div class="sync-row"><span id="syncStatus">NOT CONNECTED</span><button class="sync-btn" id="syncButton">SIGN IN TO SYNC</button></div>` : ""}
         <button class="new-btn" id="newReminder"><span>+</span> NEW REMINDER</button>
         <div class="tabs">
           <button class="tab active" data-tab="active">△ ACTIVE <span class="tab-count" id="activeCount">0</span></button>
@@ -704,7 +705,9 @@ function renderDashboard() {
     renderReminders();
   }));
   document.getElementById("newReminder").addEventListener("click", openModal);
-  document.getElementById("syncButton").addEventListener("click", openSyncModal);
+  if (cloudSyncEnabled) {
+    document.getElementById("syncButton").addEventListener("click", openSyncModal);
+  }
   updateSyncButton();
 }
 
