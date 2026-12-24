@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020805" />
+    <title>Delete your Memex account</title>
+    <style>
+      body { max-width: 760px; margin: 0 auto; padding: 32px 20px; line-height: 1.7; background: #020805; color: #2cff6a; font-family: system-ui, sans-serif; }
+      p, li, label { color: #b7d5c0; }
+      input, button { box-sizing: border-box; width: 100%; margin: 8px 0 14px; border: 1px solid rgba(44,255,106,.35); background: #06130c; color: #b7d5c0; padding: 12px; font: 14px system-ui, sans-serif; }
+      button { background: #20db63; color: #07140b; cursor: pointer; font-weight: 700; }
+      code { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <h1>Delete your Memex account</h1>
+    <p>Use this page to request deletion of a Memex account and its associated cloud data.</p>
+    <h2>Request deletion</h2>
+    <label for="email">Email address used for your Memex account</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" />
+    <button id="request" type="button">OPEN DELETION REQUEST EMAIL</button>
+    <p id="status" role="status"></p>
+    <h2>What is deleted</h2>
+    <ul>
+      <li>The Supabase authentication account</li>
+      <li>The encrypted cloud reminder vault</li>
+      <li>Encrypted voice recordings in cloud Storage</li>
+      <li>Other account-specific Memex cloud records</li>
+    </ul>
+    <p>Local app data is deleted when you use <strong>Sync Account → Delete Account</strong> inside Memex. External requests must be sent from the account email so we can verify ownership. We may retain limited records only where required for security, fraud prevention, legal obligations, or legitimate recordkeeping; retained data will be deleted when no longer required.</p>
+    <p>Questions or verification help: <strong><a style="color:#2cff6a" href="mailto:lokiselokela77@gmail.com">lokiselokela77@gmail.com</a></strong></p>
+    <script>
+      document.getElementById("request").addEventListener("click", () => {
+        const email = document.getElementById("email").value.trim();
+        if (!email) {
+          document.getElementById("status").textContent = "Enter the email address used for the account.";
+          return;
+        }
+        const subject = encodeURIComponent("Memex account deletion request");
+        const body = encodeURIComponent(
+          "Please delete my Memex account and associated cloud data.\n\nAccount email: " + email +
+          "\n\nI understand that deleted data cannot be recovered."
+        );
+        window.location.href = "mailto:lokiselokela77@gmail.com?subject=" + subject + "&body=" + body;
+      });
+    </script>
+  </body>
+</html>

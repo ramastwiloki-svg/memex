@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Memex</string>
+    <string name="title_activity_main">Memex</string>
+    <string name="package_name">com.memex.memoryvault</string>
+    <string name="custom_url_scheme">com.memex.memoryvault</string>
+</resources>

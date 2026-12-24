@@ -1,0 +1,13 @@
+node_modules/
+www/
+.env
+.env.*
+!.env.example
+*.zip
+android/.gradle/
+android/build/
+android/app/build/
+ios/Pods/
+ios/build/
+*.xcuserstate
+xcuserdata/

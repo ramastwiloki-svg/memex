@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020805" />
+    <title>Memex Privacy Policy</title>
+    <style>
+      body { max-width: 760px; margin: 0 auto; padding: 32px 20px; line-height: 1.7; background: #020805; color: #2cff6a; font-family: system-ui, sans-serif; }
+      h1, h2 { font-family: system-ui, sans-serif; }
+      p, li { color: #b7d5c0; }
+    </style>
+  </head>
+  <body>
+    <h1>Memex Privacy Policy</h1>
+    <p>Effective date: December 24, 2026</p>
+    <p><strong>Before publishing, replace the contact placeholder below with an email address you control.</strong></p>
+    <h2>Information stored on your device</h2>
+    <p>Memex stores reminders and voice recordings on your device. Reminder data is encrypted in local storage and voice recordings are encrypted in the app's local database. If you choose to sign in and manually sync, encrypted vault data and encrypted voice recordings are uploaded to the Supabase project configured by the app operator. Local notifications are scheduled on your device and use generic text so reminder details are not shown in notification banners. Memex does not use advertising networks.</p>
+    <h2>Permissions</h2>
+    <p>Memex requests microphone access only when you start recording a voice message. It requests notification permission to alert you about reminders. You can deny either permission; voice recording or notifications will then be unavailable.</p>
+    <h2>Security and retention</h2>
+    <p>Your passcode derives an AES-256-GCM encryption key using PBKDF2-SHA-256 and a random salt. The passcode and key are not stored by the app. Use at least 8 digits. If you forget the passcode, encrypted reminders and recordings cannot be recovered. Memex has no reset or recovery service. The app decrypts data while it is unlocked, so someone with access to an unlocked device may see it.</p>
+    <p>For cloud sync, the sync passcode is used on your device to encrypt or decrypt data before it is sent to Supabase. Supabase receives account information, timestamps, and encrypted data, but the app does not send the passcode or decryption key. The sync passcode must be entered on each device that joins the vault.</p>
+    <p>Memex does not provide a sync service. Device-level backup behavior is controlled by your operating system and account settings; app data included in a device backup remains encrypted. Deleting the app or clearing its data may permanently remove your reminders and recordings.</p>
+    <p>When an existing installation is upgraded, you enter your current passcode and then choose a new 8+ digit passcode. The app encrypts saved data and removes the old unencrypted copies from its local storage.</p>
+    <h2>Children and changes</h2>
+    <p>Memex is not designed to collect information from children. This policy may be updated when the app's features or data practices change.</p>
+    <h2>Account and data deletion</h2>
+    <p>Signed-in users can permanently delete their account from <strong>Sync Account → Delete Account</strong> inside Memex. Deletion removes the Supabase authentication account, encrypted cloud vault, and encrypted voice recordings, and clears the local encrypted vault and recordings after cloud deletion succeeds.</p>
+    <p>Users may also request deletion externally at <strong>/delete-account.html</strong> on this published HTTPS site. Send the request from the email address used for the account. Support may ask for account verification before processing. Limited records may be retained only when required for security, fraud prevention, legal obligations, or other legitimate purposes, then deleted when no longer required.</p>
+    <h2>Contact</h2>
+    <p>Privacy questions: <strong>lokiselokela77@gmail.com</strong></p>
+  </body>
+</html>

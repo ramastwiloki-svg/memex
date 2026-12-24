@@ -1,0 +1,10 @@
+{
+  "appId": "com.memex.memoryvault",
+  "appName": "Memex",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": ["sound", "banner", "list"]
+    }
+  }
+}

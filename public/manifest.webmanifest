@@ -1,0 +1,13 @@
+{
+  "name": "Memex — Personal Memory System",
+  "short_name": "Memex",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020805",
+  "theme_color": "#020805",
+  "description": "A private, local-first personal reminder and memory vault.",
+  "icons": [
+    { "src": "icons/icon-192.webp", "sizes": "192x192", "type": "image/webp", "purpose": "any maskable" },
+    { "src": "icons/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any maskable" }
+  ]
+}
